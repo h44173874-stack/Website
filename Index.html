@@ -1,0 +1,408 @@
+<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palworld PC - Official Download Hub</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0b0f19;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    /* Header & Hero */
+    header {
+      background: linear-gradient(135deg, rgba(11, 15, 25, 0.92), rgba(20, 42, 74, 0.85)),
+                  radial-gradient(circle at top right, #0ea5e9, transparent 40%);
+      padding: 20px 8% 80px;
+      text-align: center;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #ffffff;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      max-width: 650px;
+      margin: 0 auto 32px;
+      color: #94a3b8;
+      font-size: 1.1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #0ea5e9;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #0284c7;
+    }
+
+    .btn-secondary {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 8%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2rem;
+      color: #ffffff;
+      margin-bottom: 36px;
+    }
+
+    /* Feature Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .card h3 {
+      color: #38bdf8;
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    /* Requirements Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      padding: 10px 24px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #0ea5e9;
+      color: #ffffff;
+      border-color: #0ea5e9;
+    }
+
+    .req-box {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 28px;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .req-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .req-row:last-child {
+      border-bottom: none;
+    }
+
+    .req-label {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    /* Spec Checker */
+    .checker-box {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 28px;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .checker-box select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0 18px;
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    #result {
+      margin-top: 18px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 8%;
+      background: #070a12;
+      border-top: 1px solid #1e293b;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 2.2rem; }
+      .nav-links { display: none; }
+      .req-row { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">PAL<span>WORLD</span> PC</div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#requirements">System Specs</a>
+        <a href="#checker">Spec Checker</a>
+        <a href="#download">Download</a>
+      </div>
+    </nav>
+
+    <div class="badge">✔ 100% Verified Official Store Links</div>
+    <h1>Download Palworld for PC</h1>
+    <p class="hero-sub">
+      Fight, farm, build, and work alongside mysterious creatures called "Pals" in this massive multiplayer open-world survival and crafting game.
+    </p>
+    <div class="btn-group">
+      <a class="btn btn-primary" href="https://store.steampowered.com/app/1623730/Palworld/" target="_blank" rel="noopener noreferrer">
+        Get on Steam
+      </a>
+      <a class="btn btn-secondary" href="https://www.xbox.com/en-US/games/store/palworld-game-preview/9nkv34xdw014" target="_blank" rel="noopener noreferrer">
+        PC Game Pass / Xbox
+      </a>
+    </div>
+  </header>
+
+  <section id="features">
+    <h2>Key Game Features</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Survival & Base Building</h3>
+        <p>Explore harsh environments, gather resources, and automate your entire base using Pals for farming, mining, and manufacturing.</p>
+      </div>
+      <div class="card">
+        <h3>Multiplayer Co-Op</h3>
+        <p>Invite friends to adventure together, trade Pals, battle bosses, or set up dedicated servers for up to 32 players.</p>
+      </div>
+      <div class="card">
+        <h3>Dungeons & Combat</h3>
+        <p>Mount flying Pals, explore hidden dungeons, and engage in fast-paced combat against poachers and massive Alpha bosses.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="requirements">
+    <h2>PC System Requirements</h2>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showSpecs('min', this)">Minimum</button>
+      <button class="tab-btn" onclick="showSpecs('rec', this)">Recommended</button>
+    </div>
+    <div class="req-box" id="specs-container"></div>
+  </section>
+
+  <section id="checker">
+    <h2>Quick PC Spec Checker</h2>
+    <div class="checker-box">
+      <label for="ram">Select Your RAM:</label>
+      <select id="ram">
+        <option value="8">8 GB RAM</option>
+        <option value="16" selected>16 GB RAM</option>
+        <option value="32">32 GB+ RAM</option>
+      </select>
+
+      <label for="storage">Select Your Drive Type:</label>
+      <select id="storage">
+        <option value="hdd">HDD (Hard Drive)</option>
+        <option value="ssd" selected>SSD (Solid State Drive)</option>
+      </select>
+
+      <button class="btn btn-primary" onclick="checkPC()">Check Compatibility</button>
+      <div id="result"></div>
+    </div>
+  </section>
+
+  <section id="download" style="text-align: center;">
+    <h2>Official Download Hub</h2>
+    <p style="color: #94a3b8; margin-bottom: 24px;">
+      Always download Palworld from official publishers to avoid malware or fake installers.
+    </p>
+    <div class="btn-group">
+      <a class="btn btn-primary" href="https://store.steampowered.com/app/1623730/Palworld/" target="_blank" rel="noopener noreferrer">
+        Official Steam Page
+      </a>
+      <a class="btn btn-secondary" href="https://www.pocketpair.jp/palworld" target="_blank" rel="noopener noreferrer">
+        Pocketpair Official Site
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Fan-made informational portal. Palworld is a trademark of Pocketpair, Inc. All download buttons link directly to official storefronts.</p>
+  </footer>
+
+  <script>
+    const specsData = {
+      min: [
+        { label: "OS", value: "Windows 10 or later (64-Bit)" },
+        { label: "Processor", value: "i5-3570K 3.4 GHz 4 Core" },
+        { label: "Memory", value: "16 GB RAM" },
+        { label: "Graphics", value: "GeForce GTX 1050 (2GB)" },
+        { label: "Storage", value: "40 GB available space (SSD required)" }
+      ],
+      rec: [
+        { label: "OS", value: "Windows 10 or later (64-Bit)" },
+        { label: "Processor", value: "i9-9900K 3.6 GHz 8 Core" },
+        { label: "Memory", value: "32 GB RAM" },
+        { label: "Graphics", value: "GeForce RTX 2070" },
+        { label: "Storage", value: "40 GB available space (SSD required)" }
+      ]
+    };
+
+    function showSpecs(type, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const container = document.getElementById('specs-container');
+      container.innerHTML = specsData[type].map(item => `
+        <div class="req-row">
+          <span class="req-label">${item.label}</span>
+          <span>${item.value}</span>
+        </div>
+      `).join('');
+    }
+
+    function checkPC() {
+      const ram = parseInt(document.getElementById('ram').value);
+      const storage = document.getElementById('storage').value;
+      const result = document.getElementById('result');
+
+      if (ram >= 32 && storage === 'ssd') {
+        result.style.color = '#34d399';
+        result.textContent = 'Great! Your PC meets the Recommended specs for smooth gameplay.';
+      } else if (ram >= 16 && storage === 'ssd') {
+        result.style.color = '#38bdf8';
+        result.textContent = 'Good! Your PC meets the Minimum specs for Palworld.';
+      } else {
+        result.style.color = '#f87171';
+        result.textContent = 'Upgrade needed: Palworld requires at least 16 GB RAM and an SSD.';
+      }
+    }
+
+    // Load minimum specs by default
+    showSpecs('min', document.querySelector('.tab-btn'));
+  </script>
+
+</body>
+</html>
